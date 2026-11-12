@@ -1,0 +1,51 @@
+package ut3FundaPOO;
+
+public class CuentaBancaria {
+	
+	
+	private String nombre;
+	private double saldo;
+	
+	public CuentaBancaria(String nombre, double saldo) {
+		super();
+		this.nombre = nombre;
+		this.saldo = saldo;
+	}
+	
+	public String getTitular() {
+		return nombre;
+	}
+	public void setNombre(String nombre) {
+		this.nombre = nombre;
+	}
+	public double getSaldo() {
+		return saldo;
+	}
+	public void setSaldo(double saldo) {
+		this.saldo = saldo;
+	}
+	@Override
+	public String toString() {
+		return "El saldo actual de " + nombre + " es de: " + saldo + "€";
+	
+	}
+	//metodos
+	public void ingresar(double numero){
+		saldo += numero;
+		System.out.println("Ha ingresado "+ numero+"€");
+	}
+	public void retirar(double numero){
+		saldo -= numero;
+		System.out.println("Ha retirado "+ numero+"€");
+	}
+	public void consultarSaldo(){
+		System.out.println("El saldo actual es de: "+saldo+"€");
+	
+	}
+	
+}
+
+
+
+
+
