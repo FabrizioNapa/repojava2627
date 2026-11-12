@@ -10,6 +10,7 @@ public class CuentaBancariaTest {
 		Fabrizio.consultarSaldo();
 		Fabrizio.getTitular();
 		System.out.println(Fabrizio.toString());
+		Fabrizio.getNumeroCuentas();
 		
 	}
 }

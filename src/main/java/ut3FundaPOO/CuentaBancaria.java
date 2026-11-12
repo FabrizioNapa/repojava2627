@@ -2,12 +2,12 @@ package ut3FundaPOO;
 
 public class CuentaBancaria {
 	
-	
+	private static int contador = 0;
 	private String nombre;
 	private double saldo;
 	
 	public CuentaBancaria(String nombre, double saldo) {
-		super();
+		contador++;
 		this.nombre = nombre;
 		this.saldo = saldo;
 	}
@@ -23,6 +23,9 @@ public class CuentaBancaria {
 	}
 	public void setSaldo(double saldo) {
 		this.saldo = saldo;
+	}
+	public void getNumeroCuentas() {
+		System.out.println("El numero de cuentas creadas es de: "+contador);
 	}
 	@Override
 	public String toString() {
@@ -40,7 +43,6 @@ public class CuentaBancaria {
 	}
 	public void consultarSaldo(){
 		System.out.println("El saldo actual es de: "+saldo+"€");
-	
 	}
 	
 }
