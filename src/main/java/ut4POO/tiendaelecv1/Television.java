@@ -1,4 +1,4 @@
-package ut4POO.electrodomestico;
+package ut4POO.tiendaelecv1;
 
 public class Television extends Electrodomestico {
 
@@ -21,10 +21,10 @@ public class Television extends Electrodomestico {
     }
 
     // Constructor con todos los atributos
-    public Television(String sMarca, String sModel, double dPrecioElectrodom,
+    public Television(Marca eMarca, String sModel, double dPrecioElectrodom,
                       String sColor, double dPotencia, int iHoras,
                       int iDias, double dPrecioEnergia, int iResolucion) {
-        super(sMarca, sModel, dPrecioElectrodom, sColor, dPotencia, iHoras, iDias, dPrecioEnergia);
+        super(eMarca, sModel, dPrecioElectrodom, sColor, dPotencia, iHoras, iDias, dPrecioEnergia);
         this.iResolucion = iResolucion;
     }
 

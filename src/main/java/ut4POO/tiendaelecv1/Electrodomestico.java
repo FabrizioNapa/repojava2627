@@ -1,9 +1,9 @@
-package ut4POO.electrodomestico;
+package ut4POO.tiendaelecv1;
 
 public class Electrodomestico {
 
     // Valores por defecto
-    protected static final String MARCA_BASE = "Bosch";
+    protected static final Marca MARCA_BASE = Marca.Bosh;
     protected static final String MODELO_BASE = "7200";
     protected static final double PRECIO_ELECTRO_BASE = 400.0;  
     protected static final String COLOR_BASE = "Gris";
@@ -12,7 +12,7 @@ public class Electrodomestico {
     protected static final int DIAS_BASE = 156;                 
     protected static final double PRECIO_ENERGIA_BASE = 0.40397;
 
-    private String sMarca;
+    private Marca eMarca;
     private String sModel;
     private double dPrecioElectrodom;
     private String sColor;
@@ -29,16 +29,16 @@ public class Electrodomestico {
     }
 
     // Constructor con marca, modelo y precio; el resto por defecto
-    public Electrodomestico(String sMarca, String sModel, double dPrecioElectrodom) {
-        this(sMarca, sModel, dPrecioElectrodom, COLOR_BASE,
+    public Electrodomestico(Marca eMarca, String sModel, double dPrecioElectrodom) {
+        this(eMarca, sModel, dPrecioElectrodom, COLOR_BASE,
              POTENCIA_BASE, HORAS_BASE, DIAS_BASE, PRECIO_ENERGIA_BASE);
     }
 
     // Constructor con todos los atributos
-    public Electrodomestico(String sMarca, String sModel, double dPrecioElectrodom,
+    public Electrodomestico(Marca eMarca, String sModel, double dPrecioElectrodom,
                             String sColor, double dPotencia, int iHoras,
                             int iDias, double dPrecioEnergia) {
-        this.sMarca = sMarca;
+        this.eMarca = eMarca;
         this.sModel = sModel;
         this.dPrecioElectrodom = dPrecioElectrodom;
         this.sColor = sColor;
@@ -60,7 +60,7 @@ public class Electrodomestico {
 
     @Override
     public String toString() {
-        return "Marca: " + sMarca
+        return "Marca: " + eMarca
                 + ", Modelo: " + sModel
                 + ", Precio: " + dPrecioElectrodom + " €"
                 + ", Color: " + sColor
@@ -70,10 +70,21 @@ public class Electrodomestico {
                 + ", Precio energía: " + dPrecioEnergia + " €/kWh"
                 + ", Consumo anual: " + String.format("%.2f", consumoAnual()) + " €";
     }
+    @Override
+    public boolean equals(Object obj) {
+    	if(this == obj)
+    		return false;
+        if (!(obj instanceof Electrodomestico)) {
+            return false;   // también cubre null
+        }
+        Electrodomestico electrodomestico2 = (Electrodomestico) obj;
+        return this.consumoAnual() == electrodomestico2.consumoAnual();
+    }
+    	
 
     // Getters y setters
-    public String getsMarca() { return sMarca; }
-    public void setsMarca(String sMarca) { this.sMarca = sMarca; }
+    public Marca getsMarca() { return eMarca; }
+    public void setsMarca(Marca eMarca) { this.eMarca = eMarca; }
 
     public String getsModel() { return sModel; }
     public void setsModel(String sModel) { this.sModel = sModel; }
