@@ -36,14 +36,21 @@
             <version>2.10.1</version>
         </dependency>
 
-        <!-- JUnit 5: tests automáticos -->
+		<!-- Source: https://mvnrepository.com/artifact/org.jfree/jfreechart -->
+		<dependency>
+			<groupId>org.jfree</groupId>
+			<artifactId>jfreechart</artifactId>
+			<version>1.5.6</version>
+		</dependency>
+
+		<!-- JUnit 5: tests automáticos -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
             <version>5.10.2</version>
             <scope>test</scope>
         </dependency>
-		
+
 		<!--conexión a bbdd tema8-->
 		<dependency>
 			<groupId>com.mysql</groupId>
@@ -59,19 +66,25 @@
 			<version>5.11.0</version>
 			<scope>test</scope>
 		</dependency>
+		<!-- Source: https://mvnrepository.com/artifact/org.jasypt/jasypt -->
+		<dependency>
+			<groupId>org.jasypt</groupId>
+			<artifactId>jasypt</artifactId>
+			<version>1.9.3</version>
+		</dependency>
 
     </dependencies>
 
     <build>
         <plugins>
-            <!-- Surefire para ejecutar JUnit 5 con mvn test -->
+			<!-- Surefire para ejecutar JUnit 5 con mvn test -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.2.5</version>
             </plugin>
         </plugins>
-        <!-- Incluir resources en el classpath -->
+		<!-- Incluir resources en el classpath -->
         <resources>
             <resource>
                 <directory>src/main/resources</directory>

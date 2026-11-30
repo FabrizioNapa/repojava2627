@@ -9,8 +9,9 @@ public class GameTestFabrizio {
 	public GameOptions tipos(int numero) {
 		return switch(numero) {
 		case 0 -> GameOptions.scissors;
+		default -> throw new IllegalArgumentException("Unexpected value: " + numero);
 		
-		}
+		};
 		
 	}
 	
